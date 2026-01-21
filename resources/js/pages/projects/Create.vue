@@ -1,0 +1,152 @@
+<script setup lang="ts">
+import { Head, Link, useForm } from '@inertiajs/vue3';
+
+import AppLayout from '@/layouts/AppLayout.vue';
+import { dashboard } from '@/routes';
+import { type BreadcrumbItem } from '@/types';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: dashboard().url,
+    },
+    {
+        title: 'Projects',
+        href: '/projects',
+    },
+    {
+        title: 'Create',
+        href: '/projects/create',
+    },
+];
+
+const form = useForm({
+    name: '',
+    client_name: '',
+    description: '',
+    status: 'planning',
+    start_date: '',
+    end_date: '',
+});
+
+const submit = () => {
+    form.post('/projects');
+};
+</script>
+
+<template>
+    <Head title="Create Project" />
+
+    <AppLayout :breadcrumbs="breadcrumbs">
+        <div class="flex h-full flex-1 flex-col gap-4 p-4">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">Create Project</h1>
+                <p class="text-muted-foreground">
+                    Create a new project to manage tasks
+                </p>
+            </div>
+
+            <Card class="max-w-2xl">
+                <CardHeader>
+                    <CardTitle>Project Details</CardTitle>
+                    <CardDescription>
+                        Fill in the information below to create a new project
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <form @submit.prevent="submit" class="space-y-4">
+                        <div class="space-y-2">
+                            <Label for="name">Project Name *</Label>
+                            <Input
+                                id="name"
+                                v-model="form.name"
+                                placeholder="My Awesome Project"
+                                required
+                            />
+                            <p v-if="form.errors.name" class="text-sm text-destructive">
+                                {{ form.errors.name }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <Label for="client_name">Client Name</Label>
+                            <Input
+                                id="client_name"
+                                v-model="form.client_name"
+                                placeholder="Acme Corp"
+                            />
+                        </div>
+
+                        <div class="space-y-2">
+                            <Label for="description">Description</Label>
+                            <Textarea
+                                id="description"
+                                v-model="form.description"
+                                placeholder="Project description..."
+                                :rows="4"
+                            />
+                        </div>
+
+                        <div class="space-y-2">
+                            <Label for="status">Status</Label>
+                            <Select v-model="form.status">
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select status" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="planning">Planning</SelectItem>
+                                    <SelectItem value="in_progress">In Progress</SelectItem>
+                                    <SelectItem value="on_hold">On Hold</SelectItem>
+                                    <SelectItem value="completed">Completed</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div class="space-y-2">
+                                <Label for="start_date">Start Date</Label>
+                                <Input
+                                    id="start_date"
+                                    v-model="form.start_date"
+                                    type="date"
+                                />
+                            </div>
+
+                            <div class="space-y-2">
+                                <Label for="end_date">End Date</Label>
+                                <Input
+                                    id="end_date"
+                                    v-model="form.end_date"
+                                    type="date"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-4">
+                            <Button type="submit" :disabled="form.processing">
+                                Create Project
+                            </Button>
+                            <Link href="/projects">
+                                <Button type="button" variant="outline">
+                                    Cancel
+                                </Button>
+                            </Link>
+                        </div>
+                    </form>
+                </CardContent>
+            </Card>
+        </div>
+    </AppLayout>
+</template>

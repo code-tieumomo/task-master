@@ -35,7 +35,7 @@ The system is designed for:
 - Provide inline, fast, sheet-like editing experience
 - Support multiple projects simultaneously
 - Separate internal data from client-visible data
-- Allow public read-only access via shareable links
+- Allow public read-only access via shareable links without authentication
 
 ---
 
@@ -69,20 +69,7 @@ The system is designed for:
 
 ## 4. 👤 User Roles & Permissions
 
-### Roles
-- ADMIN
-- STAFF
-- CLIENT (public access, no authentication)
-
-### Permission Rules
-- ADMIN: full access
-- STAFF: access only to assigned projects
-- CLIENT: view-only via public token
-
-Authorization is handled using:
-- Laravel Policies
-- Gate checks
-- No client authentication (token-based access only)
+This project do not require complex roles. Just login users.
 
 ---
 
@@ -95,7 +82,6 @@ users
 - name
 - email
 - password
-- role (ADMIN | STAFF)
 - created_at
 - updated_at
 ````
@@ -135,7 +121,6 @@ project_members
 - id
 - project_id
 - user_id
-- role (editor | viewer)
 ```
 
 ---
@@ -372,6 +357,7 @@ Examples:
 
 ### Phase 2
 
+* Task sheet (full columns)
 * Project members
 * Activity logs
 * Client visibility control

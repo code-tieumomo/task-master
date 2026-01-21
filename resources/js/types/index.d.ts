@@ -37,4 +37,18 @@ export interface User {
     [key: string]: unknown; // This allows for additional properties...
 }
 
+export interface Project {
+    id: number;
+    name: string;
+    client_name: string | null;
+    description: string | null;
+    status: 'planning' | 'in_progress' | 'on_hold' | 'completed';
+    start_date: string | null;
+    end_date: string | null;
+    owner_id: number;
+    created_at: string;
+    updated_at: string;
+    deleted_at: string | null;
+}
+
 export type BreadcrumbItemType = BreadcrumbItem;
